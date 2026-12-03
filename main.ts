@@ -14,7 +14,7 @@ function bnds(x){if(x.r!==undefined)return[x.r&31,x.r>>5,1,1];let a=x.a,b=x.b;re
 function cells(x){let g=bnds(x),o=[];for(let i=0;i<g[2]*g[3];i++)o.push((g[1]+(i/g[2]|0))*32+g[0]+i%g[2]);return o}
 function nums(a){let s=0,c=0,mn=Infinity,mx=-Infinity,u=v=>{s+=v;c++;if(v<mn)mn=v;if(v>mx)mx=v};for(let x of a){let q=rc(x);if(q)for(let k of q){let v=val(k);if(nn(v))u(v)}else u(toN(x))}return[s,c,mn,mx]}
 function F(n,a){let L=a.length;
-if(n=="SUM"||n=="AVERAGE"||n=="MIN"||n=="MAX"){let q=nums(a);return n=="SUM"?isFinite(q[0])?q[0]:E(N9):n=="AVERAGE"?q[1]?q[0]/q[1]:E(DV):n=="MIN"?q[1]?q[2]:0:q[1]?q[3]:0}
+if(n=="SUM"||n=="AVERAGE"||n=="MIN"||n=="MAX"){let q=nums(a);return n=="SUM"?isFinite(q[0])?q[0]:E(N9):n=="AVERAGE"?q[1]?isFinite(q[0]/q[1])?q[0]/q[1]:E(N9):E(DV):n=="MIN"?q[1]?q[2]:0:q[1]?q[3]:0}
 if(n=="COUNT"){let c=0;for(let x of a){let q=rc(x);if(q)for(let k of q){if(nn(sv(k)))c++}else if(x!=null)try{toN(x);c++}catch(e){}}return c}
 if(n=="CONCAT"){let t="";for(let x of a){let q=rc(x);if(q)for(let k of q)t+=toT(val(k));else t+=toT(x)}return t}
 if(n=="LEFT"||n=="RIGHT"){let t=toT(a[0]),m=L>1?w(a[1]):1;return n=="LEFT"?t.slice(0,m):t.slice(-m||9e9)}
