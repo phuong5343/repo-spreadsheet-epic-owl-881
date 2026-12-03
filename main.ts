@@ -1,6 +1,6 @@
 import F from'node:fs';
 const IN=process.env.MAKEFUN_INPUT_DIR??'/input',OU=process.env.MAKEFUN_OUTPUT_DIR??'/output';
-const ER=c=>({e:c}),IE=v=>v!==null&&typeof v==='object';
+const ER=c=>({e:c}),IE=v=>v!==null&&typeof v==='object'&&typeof v.e==='string';
 const[E0,E1,E2,E3,E4,E5,E6]=['#DIV/0!','#VALUE!','#REF!','#NAME?','#N/A','#NUM!','#CIRC!'].map(ER);
 const FN=x=>Number.isFinite(x)?x:E5;
 const NT=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
@@ -23,7 +23,7 @@ const BN=(n,o,f)=>()=>{let a=n();while(PK()&&PK()[0]==='o'&&o.includes(PK()[1]))
 const PR=()=>{let t=tk[ti++];if(!t)throw 0;if(t[0]==='n')return t[1];if(t[0]==='r'){let q=t[1].replaceAll('$','').split(':'),a=q[0].charCodeAt(0)-64,b=+q[0].slice(1);if(q[1]===undefined){let n=[a,b,a,b];sg.push(n);return MK(n)}let d=q[1].charCodeAt(0)-64,e=+q[1].slice(1),n=[Math.min(a,d),Math.min(b,e),Math.max(a,d),Math.max(b,e)];rg.push(n);return MK(n)}if(t[0]==='w'){let w=t[1];if(IO('(')){ti++;let g=SC(),z=ti;if(!Y){for(let r of g){ti=r[0];PP()}ti=z;return 0}if(w==='IF'){if(g.length<2||g.length>3)return E1;let c=TB(VL(GA(g[0])));if(IE(c)){ti=z;return c}let v=c?GA(g[1]):g.length===3?GA(g[2]):false;ti=z;return VL(v)}let f=FS[w],v=f?f(g):E3;ti=z;return v}if(w==='TRUE')return true;if(w==='FALSE')return false;return E3}if(t[1]==='('){let e=PP();EX(')');return e}throw 0};
 const UN=()=>{if(IO('-')||IO('+')){let p=tk[ti++][1],v=UN();if(!Y)return 0;if(p==='+')return VL(v);let x=TN(VL(v));return IE(x)?x:x===0?0:-x}return PR()};
 const PC=()=>{let a=UN();while(IO('%')){ti++;if(Y){let x=TN(VL(a));a=IE(x)?x:x/100}}return a};
-const PW=BN(PC,['^'],BI),PD=BN(PW,['*','/'],BI),SM=BN(PD,['+','-'],BI),CC=BN(SM,['&'],BI),PP=BN(CC,['=','<>','<','>','<=','>='],BI);
+const PW=BN(PC,['^'],BI),PD=BN(PW,['*','/'],BI),SU=BN(PD,['+','-'],BI),CC=BN(SU,['&'],BI),PP=BN(CC,['=','<>','<','>','<=','>='],BI);
 const CF=o=>o[0]==="'"?o.slice(1):o==='TRUE'?true:o==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(o)?+o:o;
 const CV=(c,r)=>{let x=MP.get(r*32+c);if(!x)return null;if(!x.f)return x.v;if(x.o)return E6;if(x.u===undefined){let T=tk,I=ti;Y=1;LX(x.t);ti=0;x.u=VL(PP());if(x.u===null)x.u=0;tk=T;ti=I}return x.u};
 const CO=q=>{let o=[];for(let r=q[1],c;r<=q[3];r++)for(c=q[0];c<=q[2];c++)o.push(CV(c,r));return o};
